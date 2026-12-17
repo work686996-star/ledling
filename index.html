@@ -464,18 +464,19 @@
 
     .btn-select {
       width: 100%;
-      background: var(--green);
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       color: #ffffff;
       border: none;
       border-radius: 11px;
-      padding: 13px;
-      font-size: 16px;
-      font-weight: 700;
+      padding: 14px;
+      font-size: 16.5px;
+      font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
     }
 
-    .btn-select:hover { background: var(--green-hover); }
+    .btn-select:hover { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); transform: translateY(-1px); }
     .product-card.selected .btn-select { background: #0f766e; }
 
     .faq-item {
@@ -1111,9 +1112,16 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
       </a>
     </div>
 
-    
-
-
+    <!-- Таймер до Нового Року -->
+    <div class="top-timer-bar">
+      <div class="top-timer-title">🎄 До Нового Року залишилось:</div>
+      <div class="timer-boxes">
+        <div class="timer-box"><span class="timer-num" id="days">00</span><span class="timer-label">днів</span></div>
+        <div class="timer-box"><span class="timer-num" id="hours">00</span><span class="timer-label">годин</span></div>
+        <div class="timer-box"><span class="timer-num" id="minutes">00</span><span class="timer-label">хвилин</span></div>
+        <div class="timer-box"><span class="timer-num" id="seconds">00</span><span class="timer-label">секунд</span></div>
+      </div>
+    </div>
 
     <!-- Подарунок -->
     <div class="gift-banner" style="background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.45); border-radius: 14px; padding: 14px; margin: 14px 0 18px; text-align: center;">
@@ -1355,7 +1363,7 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
 
           <div class="total-bar">
             <span class="total-label">До сплати:</span>
-            <span class="total-sum" id="totalPriceDisplay">449 грн</span>
+            <span class="total-sum" id="totalPriceDisplay">369 грн</span>
           </div>
 
           <div class="form-group">
@@ -1753,23 +1761,6 @@ function toggleFolder(btn) {
       const select = document.getElementById('productSelect');
       select.value = val;
       updateFormLogic();
-
-    // Ховаємо підказку прокрутки після скролу
-    (function() {
-      const hint = document.getElementById('scrollHint');
-      if (!hint) return;
-      function check() {
-        if (window.scrollY > 180) {
-          hint.classList.add('hide');
-        } else {
-          hint.classList.remove('hide');
-        }
-      }
-      window.addEventListener('scroll', check, { passive: true });
-      check();
-    })();
-
-
       document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1923,6 +1914,45 @@ function toggleFolder(btn) {
 
     updateFormLogic();
 
+    // Таймер до Нового Року 2027
+    function updateTimer() {
+      const now = new Date();
+      const newYear = new Date('2027-01-01T00:00:00+02:00');
+      const diff = newYear - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Підказка прокрутки — ховаємо після скролу
+    (function() {
+      const hint = document.getElementById('scrollHint');
+      if (!hint) return;
+      function check() {
+        if (window.scrollY > 180) {
+          hint.classList.add('hide');
+        } else {
+          hint.classList.remove('hide');
+        }
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      check();
+    })();
+
     // Плаваючий кошик — перетягування + клік на замовлення
     (function() {
       const basket = document.getElementById('floatingBasket');
@@ -2012,27 +2042,7 @@ function toggleFolder(btn) {
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    // 1. Маска телефона +38 (0__) _-__-
-    const phoneInput = document.querySelector('input[type="tel"], input[name*="phone"], input[id*="phone"]');
-    if (phoneInput) {
-      phoneInput.addEventListener('focus', function() {
-        if (!this.value) this.value = '+38 (0';
-      });
-      phoneInput.addEventListener('input', function() {
-        let digits = this.value.replace(/\D/g, '');
-        if (digits.startsWith('38')) digits = digits.slice(2);
-        if (digits.startsWith('0')) digits = digits.slice(1);
-        digits = digits.slice(0, 9);
-        let formatted = '+38 (0';
-        if (digits.length > 0) formatted += digits.slice(0, 2);
-        if (digits.length >= 2) formatted += ') ' + digits.slice(2, 5);
-        if (digits.length >= 5) formatted += '-' + digits.slice(5, 7);
-        if (digits.length >= 7) formatted += '-' + digits.slice(7, 9);
-        this.value = formatted;
-      });
-    }
-
-    // 2. События пикселя InitiateCheckout и ViewContent
+    // События пикселя InitiateCheckout и ViewContent
     let initTracked = false;
     document.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('focus', () => {
@@ -2051,7 +2061,7 @@ function toggleFolder(btn) {
       }
     });
 
-    // 3. Всплывающие уведомления о заказах
+    // Всплывающие уведомления о заказах
     const orders = [
       'Олександр (м. Київ) щойно замовив USB 16 ГБ',
       'Дмитро (м. Дніпро) щойно замовив USB 8 ГБ + FM-модулятор',
@@ -2072,24 +2082,14 @@ function toggleFolder(btn) {
   });
 </script>
 <script>
+  // Ховаємо sticky-footer коли форма замовлення у видимій зоні
   window.addEventListener('scroll', function() {
-    const form = document.querySelector('form');
-    const sticky = document.querySelector('[style*="position: fixed"][style*="bottom"], .sticky-cta, .sticky-bar, .bottom-cta');
+    const form = document.getElementById('order');
+    const sticky = document.querySelector('.sticky-footer');
     if (form && sticky) {
       const formTop = form.getBoundingClientRect().top;
       sticky.style.display = (formTop < window.innerHeight - 80) ? 'none' : '';
     }
-  });
-</script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('*').forEach(el => {
-      const s = window.getComputedStyle(el);
-      if ((s.position === 'fixed' || s.position === 'sticky') && el.id !== 'socialToast' && el.textContent.includes('Оформити замовлення')) {
-        el.remove();
-      }
-    });
-    document.body.style.paddingBottom = '20px';
   });
 </script>
 
