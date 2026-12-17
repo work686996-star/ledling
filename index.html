@@ -933,6 +933,53 @@
       pointer-events: none;
     }
 
+
+    /* Підказка прокрутки збоку */
+    .scroll-hint {
+      position: fixed;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9997;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.4s ease;
+    }
+    .scroll-hint.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scroll-hint-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      color: rgba(255, 215, 0, 0.9);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+    .scroll-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 215, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 16px;
+      animation: bounceDown 1.4s infinite;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -1680,6 +1727,22 @@ function toggleFolder(btn) {
       select.value = val;
       updateFormLogic();
 
+    // Ховаємо підказку прокрутки після скролу
+    (function() {
+      const hint = document.getElementById('scrollHint');
+      if (!hint) return;
+      function check() {
+        if (window.scrollY > 180) {
+          hint.classList.add('hide');
+        } else {
+          hint.classList.remove('hide');
+        }
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      check();
+    })();
+
+
       document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -2002,5 +2065,12 @@ function toggleFolder(btn) {
     document.body.style.paddingBottom = '20px';
   });
 </script>
+
+  <!-- Підказка прокрутки -->
+  <div class="scroll-hint" id="scrollHint">
+    <div class="scroll-arrow">↓</div>
+    <div class="scroll-hint-text">ПРОКРУТИ ВНИЗ</div>
+  </div>
+
 </body>
 </html>
