@@ -961,23 +961,50 @@
       font-weight: 700;
       letter-spacing: 1px;
       text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+      animation: textAppear 1.2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes textAppear {
+      0% {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0.95;
+        transform: translateX(0);
+      }
     }
     .scroll-arrow {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1.5px solid rgba(255, 215, 0, 0.7);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 215, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gold);
-      font-size: 16px;
-      animation: bounceDown 1.4s infinite;
+      font-size: 18px;
+      animation: bounceDown 1.6s ease-in-out infinite;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
     }
     @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(8px); }
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.85;
+      }
+      40% {
+        transform: translateY(12px) scale(1.08);
+        opacity: 1;
+      }
+      60% {
+        transform: translateY(10px) scale(1.05);
+        opacity: 1;
+      }
     }
 
 </style>
