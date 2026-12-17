@@ -137,17 +137,103 @@
       100% { opacity: 1; transform: scale(1.2); }
     }
 
-    
+    /* ===== Дід Мороз на санках ===== */
+    .santa-sleigh {
+      position: fixed;
+      top: 70px;
+      left: -280px;
+      z-index: 50;
+      font-size: 28px;
+      white-space: nowrap;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.45));
+      opacity: 0;
+      will-change: transform, opacity;
+    }
 
-    
+    .santa-sleigh.fly {
+      animation: santaFly 9s linear forwards;
+    }
 
-    
+    @keyframes santaFly {
+      0% {
+        left: -280px;
+        opacity: 0;
+        transform: translateY(0) scale(0.9);
+      }
+      8% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-12px) scale(1);
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        left: calc(100% + 40px);
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+      }
+    }
 
-    
+    .santa-sleigh .sleigh-inner {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      animation: sleighBob 1.1s ease-in-out infinite alternate;
+    }
 
-    
+    @keyframes sleighBob {
+      0% { transform: translateY(0) rotate(-1deg); }
+      100% { transform: translateY(-6px) rotate(1.5deg); }
+    }
 
-    
+    .top-timer-bar {
+      position: relative;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.82);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 11px 18px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .top-timer-title {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .timer-boxes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-box {
+      background: linear-gradient(180deg, #c41e1e 0%, #9b1515 100%);
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      padding: 5px 9px;
+      min-width: 56px;
+    }
+
+    .timer-num {
+      font-size: 19px;
+      font-weight: 800;
+      display: block;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-label {
+      font-size: 10px;
+      opacity: 0.9;
+    }
 
     .container {
       position: relative;
@@ -162,7 +248,12 @@
       padding: 14px 0 22px;
     }
 
-    
+    .santa-badge {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+      letter-spacing: 3px;
+    }
 
     .year-pill {
       display: inline-block;
@@ -881,11 +972,17 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
   <div class="garland-left" id="garlandLeft" aria-hidden="true"></div>
   <div class="garland-right" id="garlandRight" aria-hidden="true"></div>
 
+  <!-- Дід Мороз на санках -->
+  <div class="santa-sleigh" id="santaSleigh" aria-hidden="true">
+    <div class="sleigh-inner">🦌🦌🦌🛷🎅✨</div>
   </div>
+
+
 
   <div class="container">
 
     <header class="hero">
+      <span class="santa-badge">🎅🦌🛷</span>
       <div class="year-pill">🎄 Новорічна збірка 2026</div>
       <h1>Флешка або CD з музикою для авто</h1>
       <p class="hero-sub">Зручна збірка популярної музики різних жанрів.<br>Вставив у магнітолу — і одразу слухаєш. Без інтернету.</p>
@@ -897,6 +994,94 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
         <span>Обмін 14 днів</span>
       </div>
     </header>
+
+    <section class="section" id="order">
+      <div class="order-box">
+        <h2 class="section-title">Оформити замовлення</h2>
+        <p class="section-sub">Залиште контакти — ми зв’яжемося для підтвердження</p>
+
+<form id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-group">
+            <label for="productSelect">Обраний варіант</label>
+            <select id="productSelect" class="form-control" onchange="updateFormLogic()">
+              <option value="usb16" data-price="449" selected>USB Флешка 16 ГБ (до 2200+ треків) — 449 грн</option>
+              <option value="usb8" data-price="389">USB Флешка 8 ГБ (до 1100+ треків) — 389 грн</option>
+              <option value="sd8" data-price="369">MicroSD 8 ГБ + Адаптер (до 1100+ треків) — 369 грн</option>
+              <option value="bundle_fm" data-price="589">Флешка 8 ГБ + FM-модулятор (до 1100+ треків) — 589 грн</option>
+              <option value="cd2" data-price="249">Набір: 2 CD-диски (до 400+ треків) — 249 грн</option>
+            </select>
+          </div>
+
+          <div class="cd-options-box" id="cdOptionsBox">
+            <div class="form-group">
+              <label for="cd1Genre">Музика на 1-й диск</label>
+              <select id="cd1Genre" class="form-control">
+                <option>Українська музика</option>
+                <option>Танцювальна та Pop</option>
+                <option>Bass & House</option>
+                <option>Рок 80–2000-х</option>
+                <option>Хіти 90-х та 2000-х</option>
+                <option>Святкова музика</option>
+                <option>Мікс різних жанрів</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cd2Genre">Музика на 2-й диск</label>
+              <select id="cd2Genre" class="form-control">
+                <option>Хіти 90-х та 2000-х</option>
+                <option>Танцювальна та Pop</option>
+                <option>Українська музика</option>
+                <option>Bass & House</option>
+                <option>Рок 80–2000-х</option>
+                <option>Святкова музика</option>
+                <option>Свій список (уточню менеджеру)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="cdFormat">Формат дисків</label>
+              <select id="cdFormat" class="form-control">
+                <option>MP3-CD (більше треків)</option>
+                <option>Audio-CD (класичний формат)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-box" id="fmAddonBox">
+            <input type="checkbox" id="fmAddonCheck" onchange="updateFormLogic()">
+            <span>Додати Bluetooth FM-модулятор (+199 грн)</span>
+          </label>
+
+          <div class="total-bar">
+            <span class="total-label">До сплати:</span>
+            <span class="total-sum" id="totalPriceDisplay">449 грн</span>
+          </div>
+
+          <div class="form-group">
+            <label for="clientName">Ваше ім’я</label>
+            <input type="text" id="clientName" class="form-control" placeholder="Наприклад: Олександр" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">Номер телефону</label>
+            <input type="tel" id="clientPhone" class="form-control" placeholder="+380_________" required autocomplete="tel">
+          </div>
+
+
+
+          <button type="submit" class="btn-primary" id="submitBtn">Підтвердити замовлення</button>
+
+          <div class="guarantees-mini">
+            Оплата при отриманні на Новій Пошті<br>
+            Обмін протягом 14 днів
+          </div>
+
+          <div class="success-msg" id="successMsg">
+            Дякуємо! Замовлення прийнято.<br>
+            Ми зв’яжемося з вами найближчим часом для підтвердження.
+          </div>
+        </form>
+      </div>
+
 
     <div class="stats-row">
       <div class="stat-item">
@@ -1140,102 +1325,6 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
       </div>
     </section>
 
-    <section class="section" id="order">
-      <div class="order-box">
-        <h2 class="section-title">Оформити замовлення</h2>
-        <p class="section-sub">Залиште контакти — ми зв’яжемося для підтвердження</p>
-
-        <div class="stock-alert">Акційна ціна діє обмежений час</div>
-
-        <form id="orderForm" onsubmit="submitOrder(event)">
-          <div class="form-group">
-            <label for="productSelect">Обраний варіант</label>
-            <select id="productSelect" class="form-control" onchange="updateFormLogic()">
-              <option value="usb16" data-price="449" selected>USB Флешка 16 ГБ (до 2200+ треків) — 449 грн</option>
-              <option value="usb8" data-price="389">USB Флешка 8 ГБ (до 1100+ треків) — 389 грн</option>
-              <option value="sd8" data-price="369">MicroSD 8 ГБ + Адаптер (до 1100+ треків) — 369 грн</option>
-              <option value="bundle_fm" data-price="589">Флешка 8 ГБ + FM-модулятор (до 1100+ треків) — 589 грн</option>
-              <option value="cd2" data-price="249">Набір: 2 CD-диски (до 400+ треків) — 249 грн</option>
-            </select>
-          </div>
-
-          <div class="cd-options-box" id="cdOptionsBox">
-            <div class="form-group">
-              <label for="cd1Genre">Музика на 1-й диск</label>
-              <select id="cd1Genre" class="form-control">
-                <option>Українська музика</option>
-                <option>Танцювальна та Pop</option>
-                <option>Bass & House</option>
-                <option>Рок 80–2000-х</option>
-                <option>Хіти 90-х та 2000-х</option>
-                <option>Святкова музика</option>
-                <option>Мікс різних жанрів</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="cd2Genre">Музика на 2-й диск</label>
-              <select id="cd2Genre" class="form-control">
-                <option>Хіти 90-х та 2000-х</option>
-                <option>Танцювальна та Pop</option>
-                <option>Українська музика</option>
-                <option>Bass & House</option>
-                <option>Рок 80–2000-х</option>
-                <option>Святкова музика</option>
-                <option>Свій список (уточню менеджеру)</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="cdFormat">Формат дисків</label>
-              <select id="cdFormat" class="form-control">
-                <option>MP3-CD (більше треків)</option>
-                <option>Audio-CD (класичний формат)</option>
-              </select>
-            </div>
-          </div>
-
-          <label class="checkbox-box" id="fmAddonBox">
-            <input type="checkbox" id="fmAddonCheck" onchange="updateFormLogic()">
-            <span>Додати Bluetooth FM-модулятор (+199 грн)</span>
-          </label>
-
-          <div class="total-bar">
-            <span class="total-label">До сплати:</span>
-            <span class="total-sum" id="totalPriceDisplay">449 грн</span>
-          </div>
-
-          <div class="form-group">
-            <label for="clientName">Ваше ім’я</label>
-            <input type="text" id="clientName" class="form-control" placeholder="Наприклад: Олександр" required autocomplete="name">
-          </div>
-
-          <div class="form-group">
-            <label for="clientPhone">Номер телефону</label>
-            <input type="tel" id="clientPhone" class="form-control" placeholder="+380_________" required autocomplete="tel">
-          </div>
-
-          <div class="form-group">
-            <label for="clientCity">Місто та відділення Нової Пошти</label>
-            <input type="text" id="clientCity" class="form-control" placeholder="м. Київ, відділення №12" required>
-          </div>
-
-          <label class="checkbox-box" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.15);">
-            <input type="checkbox" id="agreeCheck" required checked>
-            <span style="font-size: 12.5px;">Я погоджуюсь з <a href="#" onclick="openModal('offer'); return false;" style="color:var(--gold);">публічною офертою</a> та <a href="#" onclick="openModal('privacy'); return false;" style="color:var(--gold);">політикою конфіденційності</a></span>
-          </label>
-
-          <button type="submit" class="btn-primary" id="submitBtn">Підтвердити замовлення</button>
-
-          <div class="guarantees-mini">
-            Оплата при отриманні на Новій Пошті<br>
-            Обмін протягом 14 днів
-          </div>
-
-          <div class="success-msg" id="successMsg">
-            Дякуємо! Замовлення прийнято.<br>
-            Ми зв’яжемося з вами найближчим часом для підтвердження.
-          </div>
-        </form>
-      </div>
     </section>
 
     <div class="legal-links">
@@ -1262,7 +1351,6 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
       <ul>
         <li>Ім’я</li>
         <li>Номер телефону</li>
-        <li>Місто та відділення Нової Пошти</li>
         <li>Обраний товар / комплектація</li>
       </ul>
 
@@ -1328,7 +1416,7 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
   </div>
 
   <script>
-    function toggleFolder(btn) {
+function toggleFolder(btn) {
       const item = btn.parentElement;
       const wasActive = item.classList.contains('active');
       document.querySelectorAll('.folder-item.active').forEach(el => {
@@ -1437,7 +1525,6 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
       const productText = select.options[select.selectedIndex].text;
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
-      const city = document.getElementById('clientCity').value.trim();
       const total = document.getElementById('totalPriceDisplay').textContent;
       const fmAddon = document.getElementById('fmAddonCheck').checked;
       const isCd = select.value === 'cd2';
@@ -1445,7 +1532,6 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
       let message = `🎄 <b>Нове замовлення — Auto Music</b>\n\n`;
       message += `👤 <b>Ім'я:</b> ${name}\n`;
       message += `📞 <b>Телефон:</b> ${phone}\n`;
-      message += `📍 <b>Місто / НП:</b> ${city}\n\n`;
       message += `🎧 <b>Товар:</b> ${productText}\n`;
       message += `💰 <b>Сума:</b> ${total}\n`;
 
@@ -1525,6 +1611,22 @@ src="https://www.facebook.com/tr?id=1480871010917121&ev=PageView&noscript=1"
         closeModal('offer');
       }
     });
+
+    // Дід Мороз — періодично пролітає
+    function launchSanta() {
+      const santa = document.getElementById('santaSleigh');
+      if (!santa) return;
+      santa.classList.remove('fly');
+      // невеликий рестарт анімації
+      void santa.offsetWidth;
+      santa.classList.add('fly');
+    }
+
+    // Перший проліт через 2.5 сек, далі кожні 18–26 сек
+    setTimeout(launchSanta, 2500);
+    setInterval(() => {
+      launchSanta();
+    }, 18000 + Math.random() * 8000);
 
     // Гірлянди — гортаються разом зі сторінкою
     function initGarlands() {
